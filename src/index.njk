@@ -1,308 +1,74 @@
 ---
 layout: base.njk
-title: The Yard Lab Publishing Group — Independent Fiction & The Lab. Annual
-description: The Yard Lab Publishing Group is an independent publisher of novels and short fiction based in Novato, California, and the home of The Lab. Annual.
+title: The Yard Lab Publishing Group
+description: The Yard Lab Publishing Group is an independent press in Novato, California, relaunching in 2026.
 permalink: /index.html
 ---
 
 <style>
-/* All the homepage-specific styles from the previous version go here */
-/* HERO */
-.hero { position: relative; padding: 80px 40px 100px; max-width: 1400px; margin: 0 auto; }
-.hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
-.hero-eyebrow { font-family: var(--font-ui); font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 28px; }
-.hero-eyebrow .dot { color: var(--oxblood); margin: 0 8px; }
-.hero h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(48px, 6.5vw, 88px); line-height: 0.98; letter-spacing: -0.02em; margin-bottom: 32px; color: var(--ink); }
+.hero { max-width: 1200px; margin: 0 auto; padding: 96px 40px 88px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 72px; align-items: center; }
+.hero-eyebrow { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 28px; }
+.hero h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(44px, 6vw, 80px); line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 28px; }
 .hero h1 em { font-style: italic; color: var(--oxblood); }
-.hero p.lede { font-size: 20px; line-height: 1.55; color: var(--ink-muted); max-width: 560px; margin-bottom: 40px; }
-.hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.hero p.lede { font-size: 21px; line-height: 1.55; color: var(--ink-muted); max-width: 540px; margin-bottom: 40px; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-mark { display: flex; justify-content: center; }
+.hero-mark img { width: min(340px, 100%); height: auto; }
 
-/* Now Reading card */
-.hero-feature { background: var(--paper-deep); border: 1px solid var(--paper-edge); padding: 40px; position: relative; }
-.hero-feature::before { content: ''; position: absolute; inset: 12px; border: 1px solid var(--rule); pointer-events: none; }
-.hero-feature-label { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.4em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 18px; }
-.hero-feature-label::before { content: '●'; margin-right: 10px; font-size: 8px; vertical-align: 2px; }
-.hero-feature h3 { font-family: var(--font-display); font-weight: 500; font-size: 36px; line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 8px; }
-.hero-feature h3 em { font-style: italic; color: var(--oxblood); }
-.hero-feature .issue { font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--ink-muted); margin-bottom: 24px; }
-.hero-feature p { font-size: 16px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 24px; }
-.hero-feature .deadline { display: flex; gap: 8px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 24px; font-family: var(--font-ui); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); }
-.hero-feature .deadline strong { color: var(--ink); font-family: var(--font-display); font-style: italic; font-size: 16px; letter-spacing: 0; text-transform: none; font-weight: 500; margin-left: auto; }
-.hero-feature .small-link { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
-.hero-feature .small-link:hover { color: var(--oxblood); border-color: var(--oxblood); }
-
-.section { max-width: 1400px; margin: 0 auto; padding: 90px 40px; position: relative; }
-.new-notable { border-top: 1px solid var(--rule); padding-top: 70px; }
-
-/* Catalog grid */
-.titles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 20px; }
-.title-entry { display: flex; flex-direction: column; }
-.title-card { text-decoration: none; color: var(--ink); transition: transform 0.3s; display: block; }
-.title-card:hover { transform: translateY(-4px); }
-.title-cover { aspect-ratio: 5/8; margin-bottom: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(17, 17, 17, 0.1), 0 20px 40px rgba(17, 17, 17, 0.18); position: relative; overflow: hidden; }
-.title-cover img { width: 100%; height: 100%; object-fit: cover; }
-.title-cover > .cover-lab { width: 100%; height: 100%; }
-.title-format { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
-.title-name { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.005em; margin-bottom: 6px; }
-.title-name em { font-style: italic; }
-.title-author { font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--ink-muted); margin-bottom: 14px; }
-.title-desc { font-size: 15px; line-height: 1.5; color: var(--ink-muted); margin-bottom: 16px; }
-.title-link { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oxblood); display: inline-flex; align-items: center; gap: 6px; }
-.title-link::after { content: '→'; transition: transform 0.2s; }
-.title-card:hover .title-link::after { transform: translateX(3px); }
-.shelf-talk { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--rule); font-family: var(--font-display); font-style: italic; font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
-.shelf-talk strong { font-style: normal; font-weight: 500; font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--oxblood); display: block; margin-bottom: 6px; }
-
-/* Reading Room */
-.reading-room { background: var(--paper-deep); padding: 100px 40px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.reading-room-inner { max-width: 1400px; margin: 0 auto; }
-.reading-room-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-bottom: 60px; }
-.reading-room-header .section-title { margin-bottom: 0; }
-.view-all { font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
-.view-all::after { content: ' →'; }
-.view-all:hover { color: var(--oxblood); border-color: var(--oxblood); }
-.articles-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; }
-.article-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; transition: transform 0.3s; }
-.article-card:hover { transform: translateY(-2px); }
-.article-image { aspect-ratio: 4/3; margin-bottom: 24px; position: relative; overflow: hidden; background: var(--ink); }
-.article-image-1 { background: radial-gradient(ellipse at 30% 30%, rgba(240, 138, 75, 0.25) 0%, transparent 60%), linear-gradient(135deg, #111111 0%, #222222 50%, #111111 100%); }
-.article-image-2 { background: radial-gradient(ellipse at 70% 30%, rgba(177, 58, 10, 0.3) 0%, transparent 60%), linear-gradient(135deg, #2d3e50 0%, #1a2b3d 50%, #0f1d2c 100%); }
-.article-image-4 { background: radial-gradient(ellipse at 30% 70%, rgba(251, 250, 247, 0.08) 0%, transparent 60%), linear-gradient(135deg, #111111 0%, #0a0a0a 100%); display: flex; align-items: center; justify-content: center; }
-.article-card.featured .article-image { aspect-ratio: 5/4; }
-.article-image { display: flex; align-items: center; justify-content: center; }
-.article-image img.article-cover { height: 82%; width: auto; max-width: 70%; object-fit: contain; box-shadow: 0 14px 34px rgba(0,0,0,0.55); transition: transform 0.4s; }
-.article-image img.article-logo { width: 46%; height: auto; opacity: 0.9; }
-.article-card:hover .article-image img.article-cover { transform: scale(1.02); }
-.article-card.soon, .news-card.soon { cursor: default; }
-.article-card.soon:hover { transform: none; }
-.article-card.soon .article-read { color: var(--ink-faint); }
-.article-card.soon .article-read::after, .news-card.soon .read-more::after { content: ''; }
-.news-card.soon:hover { border-color: var(--paper-edge); transform: none; }
-.news-card.soon .read-more { color: var(--ink-faint); }
-.article-category { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 10px; }
-.article-card h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.15; letter-spacing: -0.005em; margin-bottom: 10px; font-size: 22px; }
-.article-card.featured h3 { font-size: 36px; }
-.article-card h3 em { font-style: italic; }
-.article-byline { font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--ink-muted); margin-bottom: 12px; }
-.article-snippet { font-size: 15px; line-height: 1.5; color: var(--ink-muted); margin-bottom: 14px; }
-.article-card.featured .article-snippet { font-size: 17px; }
-.article-read { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); margin-top: auto; }
-.article-read::after { content: ' →'; }
-.article-card:hover .article-read { color: var(--oxblood); }
-
-/* Home mid */
-.currently-card { background: var(--ink); color: var(--paper); padding: 40px; position: relative; overflow: hidden; }
-.currently-card .currently-label { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
-.currently-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 32px; color: var(--paper); }
-.currently-card h3 em { font-style: italic; color: var(--gold); }
-.currently-list { list-style: none; }
-.currently-list li { padding: 18px 0; border-bottom: 1px solid rgba(251, 250, 247, 0.12); display: flex; gap: 20px; align-items: baseline; }
-.currently-list li:last-child { border-bottom: none; }
-.currently-list .when { flex-shrink: 0; font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); min-width: 78px; }
-.currently-list .what { font-family: var(--font-display); font-size: 17px; line-height: 1.4; color: rgba(251, 250, 247, 0.85); }
-.currently-list .what em { font-style: italic; color: var(--paper); }
-
-/* Lab feature */
-.lab-feature { background: var(--ink); color: var(--paper); padding: 100px 40px; position: relative; overflow: hidden; }
-.lab-feature-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
-.lab-feature .section-label { color: var(--gold); }
-.lab-feature .section-label::before { background: var(--gold); }
-.lab-feature h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(40px, 5.5vw, 72px); line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 32px; color: var(--paper); }
-.lab-feature h2 em { font-style: italic; color: var(--gold); }
-.lab-feature p { font-size: 19px; line-height: 1.6; color: rgba(251, 250, 247, 0.78); margin-bottom: 24px; max-width: 540px; }
-.lab-feature .feature-meta { display: flex; gap: 40px; margin: 40px 0; padding: 28px 0; border-top: 1px solid rgba(251, 250, 247, 0.15); border-bottom: 1px solid rgba(251, 250, 247, 0.15); flex-wrap: wrap; }
-.lab-feature .feature-meta div { font-family: var(--font-ui); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(251, 250, 247, 0.5); }
-.lab-feature .feature-meta strong { display: block; font-family: var(--font-display); font-style: italic; font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--paper); margin-top: 6px; font-weight: 500; }
-.lab-feature .lab-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-.lab-feature .lab-cover-display { display: flex; justify-content: center; }
-.lab-feature .cover-lab { width: 100%; max-width: 420px; aspect-ratio: 5/7; transform: rotate(2deg); box-shadow: 0 4px 12px rgba(0,0,0,0.3), 0 30px 60px rgba(0,0,0,0.5); transition: transform 0.4s; }
-.lab-feature .cover-lab:hover { transform: rotate(0); }
-
-/* Mission */
-.mission { background: var(--paper-deep); padding: 120px 40px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.mission-inner { max-width: 900px; margin: 0 auto; text-align: center; }
-.mission .section-label { justify-content: center; }
-.mission .section-label::after { content: ''; width: 30px; height: 1px; background: var(--oxblood); }
-.mission blockquote { font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 40px; }
-.mission blockquote::before { content: '“'; display: block; font-size: 1em; color: var(--oxblood); margin-bottom: -0.4em; }
-.mission .mission-attribution { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-faint); }
-.mission .mission-attribution::before { content: '— '; }
-
-/* Milestones */
-.milestones { background: var(--paper-deep); padding: 80px 40px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.milestones-inner { max-width: 1400px; margin: 0 auto; }
-.milestones-header { text-align: center; margin-bottom: 56px; }
-.milestones-header .section-label { justify-content: center; }
-.milestones-header .section-label::after { content: ''; width: 30px; height: 1px; background: var(--oxblood); }
-.milestones-header h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.015em; margin-top: 12px; }
-.milestones-header h2 em { font-style: italic; color: var(--oxblood); }
-.milestones-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
-.milestones-grid::before { content: ''; position: absolute; left: 0; right: 0; top: 28px; height: 1px; background: var(--rule); z-index: 0; }
-.milestone { position: relative; z-index: 1; text-align: center; }
-.milestone .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--oxblood); margin: 0 auto 32px; box-shadow: 0 0 0 4px var(--paper-deep); }
-.milestone .year { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 38px; line-height: 1; color: var(--oxblood); margin-bottom: 12px; letter-spacing: -0.01em; }
-.milestone .event { font-family: var(--font-display); font-size: 18px; line-height: 1.35; color: var(--ink); margin-bottom: 8px; }
-.milestone .event em { font-style: italic; }
-.milestone .note { font-family: var(--font-ui); font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); }
-
-/* Submissions */
-.submissions { max-width: 1400px; margin: 0 auto; padding: 100px 40px; }
-.submissions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.submissions-body h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 28px; }
-.submissions-body h2 em { font-style: italic; color: var(--oxblood); }
-.submissions-body p { font-size: 19px; line-height: 1.6; color: var(--ink-muted); margin-bottom: 20px; max-width: 540px; }
-.submissions-body p em { font-style: italic; }
-.submissions-stats { background: var(--paper-deep); border: 1px solid var(--paper-edge); padding: 48px; }
-.submissions-stats dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-.submissions-stats dt { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
-.submissions-stats dd { font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1.15; color: var(--ink); }
-.submissions-stats dd em { font-style: italic; color: var(--oxblood); }
-
-/* Team */
-.team-section { max-width: 1400px; margin: 0 auto; padding: 100px 40px; }
-.team-section .section-label { justify-content: center; }
-.team-section .section-label::after { content: ''; width: 30px; height: 1px; background: var(--oxblood); }
-.team-section h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.015em; text-align: center; margin: 12px auto 56px; max-width: 800px; }
-.team-section h2 em { font-style: italic; color: var(--oxblood); }
-.team-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
-.team-member { text-align: center; }
-.team-monogram { width: 80px; height: 80px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(135deg, var(--paper-deep) 0%, var(--paper-edge) 100%); border: 1px solid var(--paper-edge); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 32px; color: var(--oxblood); position: relative; }
-.team-monogram::after { content: ''; position: absolute; inset: 5px; border: 1px solid var(--rule); border-radius: 50%; pointer-events: none; }
-.team-member .name { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.2; margin-bottom: 4px; }
-.team-member .role { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); }
-.team-pets { margin-top: 40px; text-align: center; font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--ink-faint); padding-top: 32px; border-top: 1px solid var(--rule); }
-.team-pets span { color: var(--oxblood); }
-
-/* News */
-.news { background: var(--paper-deep); border-top: 1px solid var(--rule); padding: 100px 40px; }
-.news-inner { max-width: 1400px; margin: 0 auto; }
-.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
-.news-card { background: var(--paper); padding: 32px; border: 1px solid var(--paper-edge); transition: all 0.2s; text-decoration: none; color: var(--ink); display: block; }
-.news-card:hover { border-color: var(--ink); transform: translateY(-2px); }
-.news-date { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 16px; }
-.news-card h4 { font-family: var(--font-display); font-weight: 500; font-size: 24px; line-height: 1.15; margin-bottom: 12px; }
-.news-card h4 em { font-style: italic; }
-.news-card p { font-size: 15px; line-height: 1.5; color: var(--ink-muted); margin-bottom: 18px; }
-.news-card p em { font-style: italic; }
-.news-card .read-more { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
-.news-card .read-more::after { content: ' →'; }
-.news-card:hover .read-more { color: var(--oxblood); }
-
-@media (max-width: 1024px) {
-  .hero-grid, .lab-feature-inner, .submissions-grid { grid-template-columns: 1fr; gap: 60px; }
-  .titles-grid { grid-template-columns: 1fr; gap: 60px; }
-  .articles-grid { grid-template-columns: 1fr; gap: 48px; }
-  .news-grid { grid-template-columns: 1fr; gap: 24px; }
-  .team-strip { grid-template-columns: 1fr 1fr; gap: 32px; }
-  .milestones-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.band { border-top: 1px solid var(--rule); }
+.band-inner { max-width: 1200px; margin: 0 auto; padding: 88px 40px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.band h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 20px; }
+.band h2 em { font-style: italic; color: var(--oxblood); }
+.band p { color: var(--ink-muted); margin-bottom: 16px; max-width: 560px; }
+.date-card { background: var(--paper-deep); border: 1px solid var(--paper-edge); padding: 40px; }
+.date-card .label { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 14px; }
+.date-card .date { font-family: var(--font-display); font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+.date-card form label { display: block; font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin: 24px 0 10px; }
+.notify-form { display: flex; }
+.notify-form input[type=email] { flex: 1; min-width: 0; padding: 14px 16px; border: 1px solid var(--ink); border-right: 0; background: var(--paper); font-family: var(--font-ui); font-size: 14px; }
+.notify-form button { padding: 14px 22px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+.notify-form button:hover { background: var(--oxblood); border-color: var(--oxblood); }
+.notify-msg { font-family: var(--font-ui); font-size: 13px; margin-top: 10px; min-height: 1em; }
+.link-line { font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+.link-line:hover { color: var(--oxblood); border-color: var(--oxblood); }
+@media (max-width: 860px) {
+  .hero, .two-col { grid-template-columns: 1fr; gap: 40px; }
+  .hero { padding: 56px 20px 56px; }
+  .hero-mark { order: -1; justify-content: flex-start; }
+  .hero-mark img { width: 160px; }
+  .band-inner { padding: 56px 20px; }
+  .date-card { padding: 28px 22px; }
 }
-
-@media (max-width: 640px) {
-  .hero, .section, .submissions { padding: 60px 20px; }
-  .lab-feature, .mission, .news, .reading-room, .home-mid, .team-section, .milestones { padding: 70px 20px; }
-  .hero h1 { font-size: 48px; }
-  .submissions-stats { padding: 32px 24px; }
-  .submissions-stats dl { grid-template-columns: 1fr; gap: 24px; }
-  .article-card.featured h3 { font-size: 28px; }
-  .team-strip { grid-template-columns: 1fr; gap: 24px; }
-  .milestones-grid { grid-template-columns: 1fr; gap: 20px; }
-}
-
-/* Books-first layout (2026 makeover) */
-.hero-grid { grid-template-columns: 1fr; }
-.hero { padding-bottom: 40px; }
-.hero h1 { max-width: 900px; }
-.hero p.lede { max-width: 640px; }
-.new-notable { border-top: 0; padding-top: 40px; }
-.notice-wrap { max-width: 1400px; margin: 0 auto; padding: 0 40px 90px; }
-.notice { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 64px; align-items: center; }
-.notice .notice-text p:last-child, .notice .deadline { margin-bottom: 0; }
-@media (max-width: 1024px) { .notice { grid-template-columns: 1fr; gap: 28px; } }
-@media (max-width: 640px) { .notice-wrap { padding: 0 20px 60px; } .notice { padding: 28px 24px; } }
 </style>
 
-<!-- HERO -->
 <section class="hero">
-  <div class="hero-grid">
-    <div class="hero-text">
-      <div class="hero-eyebrow">{{ homepage.hero_eyebrow }}</div>
-      <h1>{{ homepage.hero_headline | safe }}</h1>
-      <p class="lede">{{ homepage.hero_description | safe }}</p>
-      <div class="hero-actions">
-        <a href="#catalog" class="btn btn-primary">Forthcoming <span class="arrow">→</span></a>
-        <a href="#submissions" class="btn btn-ghost">Submission Info</a>
-      </div>
+  <div>
+    <div class="hero-eyebrow">{{ homepage.hero_eyebrow }}</div>
+    <h1>The Yard Lab <em>Publishing Group</em></h1>
+    <p class="lede">{{ homepage.hero_description }}</p>
+    <div class="hero-actions">
+      <a href="#submissions" class="btn btn-primary">Submissions <span class="arrow">→</span></a>
+      <a href="#newsletter" class="btn btn-ghost">Join the newsletter</a>
     </div>
-
   </div>
+  <div class="hero-mark"><img src="/assets/yardlab-logo-full.png" alt="The Yard Lab Publishing Group, LLC"></div>
 </section>
 
-<!-- CATALOG -->
-<section class="section new-notable fade-in" id="catalog">
-  <div class="section-label">Coming Soon</div>
-  <h2 class="section-title">{{ homepage.catalog_heading | safe }}</h2>
-  <p class="section-sub">{{ homepage.catalog_sub | safe }}</p>
-
-  <div class="titles-grid">
-    {% for book in catalog %}{% if book.in_catalog %}
-    <div class="title-entry">
-    <a href="{{ book.page_link }}" class="title-card">
-      <div class="title-cover">
-        {% if book.cover_style == 'image' and book.cover_image %}
-          <img src="{{ book.cover_image }}" alt="{{ book.title }}">
-        {% elif book.cover_style == 'lab' %}
-          <div class="cover-lab">
-            <div class="lab-top">
-              <span>N°1</span>
-              <span>Annual · 2027</span>
-            </div>
-            <div class="lab-title">The Lab<span class="dot">.</span></div>
-            <div class="lab-tagline">An annual of new short fiction.</div>
-            <div class="lab-contents">
-              <strong>In Development</strong>
-              Forthcoming 2027, with selected work from open submissions and a featured excerpt.
-            </div>
-          </div>
-        {% endif %}
-      </div>
-      <div class="title-format">{{ book.format }}</div>
-      <h3 class="title-name">{{ book.title_html | safe }}</h3>
-      <p class="title-author">{{ book.author }}</p>
-      <p class="title-desc">{{ book.description }}</p>
-      <div class="shelf-talk">
-        <strong>Shelf Talk</strong>
-        "{{ book.shelf_talk }}" — {{ book.shelf_talk_by }}
-      </div>
-      <span class="title-link">{% if book.page_link.indexOf('/books/') == 0 %}About the book{% else %}Read more{% endif %}</span>
-    </a>
-    {% if book.page_link.indexOf('/books/') == 0 %}
-    <div class="title-actions">
-      <a href="{{ book.page_link }}#buy" class="buy">Buy the book</a>
-      {% if book.audible_url %}<a href="{{ book.audible_url }}" target="_blank" rel="noopener">Listen on Audible</a>{% endif %}
+<section class="band fade-in" id="submissions">
+  <div class="band-inner two-col">
+    <div>
+      <div class="section-label">Submissions</div>
+      <h2>Reopening <em>January 15, 2027</em>.</h2>
+      <p>{{ homepage.submissions_intro }}</p>
+      <p>{{ homepage.submissions_detail }}</p>
     </div>
-    {% endif %}
-    </div>
-    {% endif %}{% endfor %}
-  </div>
-</section>
-
-<!-- SUBMISSIONS NOTICE -->
-<section class="notice-wrap">
-  <div class="hero-feature notice">
-    <div class="notice-text">
-
-      <div class="hero-feature-label">Currently Closed</div>
-      <h3>{{ homepage.now_reading_title | safe }}</h3>
-      <p class="issue">{{ homepage.now_reading_issue }}</p>
-      <p>{{ homepage.now_reading_desc | safe }}</p>
-      <div class="deadline">
-        <span>Reopens</span>
-        <strong>{{ homepage.now_reading_deadline }}</strong>
-      </div>
-    </div>
-    <div class="notice-action">
+    <div class="date-card">
+      <div class="label">Currently closed</div>
+      <div class="date">{{ homepage.now_reading_deadline }}</div>
+      <p>We reopen to submissions on this date.</p>
       <form class="js-notify" action="https://formspree.io/f/mdajpeel" method="POST">
-        <label class="notify-label" for="notify-email">Get a note the day we reopen</label>
+        <label for="notify-email">Get a note the day we reopen</label>
         <div class="notify-form">
           <input type="email" id="notify-email" name="email" placeholder="your@email.com" autocomplete="email" required>
           <input type="hidden" name="_subject" value="Newsletter Subscription (reopening notice) — The Yard Lab">
@@ -311,161 +77,32 @@ permalink: /index.html
         </div>
         <p class="notify-msg" role="status" aria-live="polite"></p>
       </form>
-      <a href="#submissions" class="small-link">Submission Guidelines</a>
-    </div>
-  
-  </div>
-</section>
-
-<!-- READING ROOM (shown once at least one article has a link) -->
-{% set publishedArticles = articles | selectattr("link") %}
-{% if publishedArticles | length %}
-<section class="reading-room fade-in" id="reading-room">
-  <div class="reading-room-inner">
-    <div class="reading-room-header">
-      <div>
-        <div class="section-label">The Reading Room</div>
-        <h2 class="section-title">Essays, notes, and <em>dispatches</em> from the press.</h2>
-      </div>
-      <a href="/#reading-room" class="view-all">All Articles</a>
-    </div>
-
-    <div class="articles-grid">
-      {% for article in articles %}
-      {% if article.link %}<a href="{{ article.link }}"{% else %}<div{% endif %} class="article-card{% if article.featured %} featured{% endif %}{% if not article.link %} soon{% endif %}">
-        <div class="article-image article-image-{% if article.image_style == 'play' %}1{% elif article.image_style == 'infinity' %}2{% else %}4{% endif %}">{% if article.image %}<img src="{{ article.image }}" alt="{{ article.image_alt }}" loading="lazy" class="{% if article.image_style == 'infinity' %}article-logo{% else %}article-cover{% endif %}">{% endif %}</div>
-        <div class="article-category">{{ article.category }} · {{ article.reading_time }}</div>
-        <h3>{{ article.title | safe }}</h3>
-        <div class="article-byline">{{ article.byline }} &middot; {{ article.published | monthYearLong }}</div>
-        <p class="article-snippet">{{ article.snippet | safe }}</p>
-        <span class="article-read">{% if not article.link %}Coming soon{% elif article.featured %}Read the essay{% else %}Continue reading{% endif %}</span>
-      {% if article.link %}</a>{% else %}</div>{% endif %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- THE LAB. ANNUAL FEATURE -->
-<section class="lab-feature fade-in" id="lab">
-  <div class="lab-feature-inner">
-    <div class="lab-feature-text">
-      <div class="section-label">The Lab. <span style="color: rgba(251, 250, 247,0.3); margin-left: 8px;">N°1</span></div>
-      <h2>An annual of <em>new</em> short fiction.</h2>
-      <p><em>The Lab.</em> is our annual collection of short fiction and novel excerpts by emerging and established writers. We read every submission we receive, and we pay our writers.</p>
-      <p>Our editors choose each year's issue, and we publish it as a print edition with the full contents available online to subscribers.</p>
-      <div class="feature-meta">
-        <div>Inaugural Issue<strong>N°1 · Annual 2027</strong></div>
-        <div>Submissions<strong>Reopen Jan 15, 2027</strong></div>
-        <div>Publication<strong>2027</strong></div>
-      </div>
-      <div class="lab-actions">
-        <a href="#submissions" class="btn btn-light">Submission Info <span class="arrow">→</span></a>
-        <a href="/#newsletter" class="btn btn-outline-light">Subscribe</a>
-      </div>
-    </div>
-    <div class="lab-cover-display">
-      <div class="cover-lab">
-        <div class="lab-top"><span>N°1</span><span>Annual · 2027</span></div>
-        <div class="lab-title">The Lab<span class="dot">.</span></div>
-        <div class="lab-tagline">An annual of new short fiction.</div>
-        <div class="lab-contents">
-          <strong>In Development</strong>
-          Forthcoming 2027, with selected work from open submissions and a featured excerpt.
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- MISSION -->
-<section class="mission fade-in" id="about">
-  <div class="mission-inner">
-    <div class="section-label">Our Mission</div>
-    <blockquote>{{ homepage.mission_text | safe }}</blockquote>
-    <div class="mission-attribution">{{ homepage.mission_attribution }}</div>
-  </div>
-</section>
-
-<!-- SUBMISSIONS -->
-<section class="submissions fade-in" id="submissions">
-  <div class="submissions-grid">
-    <div class="submissions-body">
-      <div class="section-label">Submissions</div>
-      <h2>We're <em>closed</em>.</h2>
-      <p>{{ homepage.submissions_intro | safe }}</p>
-      <p>{{ homepage.submissions_detail | safe }}</p>
-      <div style="margin-top:32px;padding:28px 32px;background:var(--paper-deep);border:1px solid var(--paper-edge);max-width:460px;">
-        <div style="font-family:var(--font-ui);font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--oxblood);margin-bottom:12px;">Reopening January 15, 2027</div>
-        <p style="font-size:15px;line-height:1.55;color:var(--ink-muted);margin-bottom:0;">The submission form will return here when reading resumes. In the meantime, <a href="#newsletter" style="color:var(--ink);border-bottom:1px solid var(--ink);">subscribe to our newsletter</a> and we'll send a note the day we reopen.</p>
-      </div>
-      <!--
-      SUBMISSION FORM — commented out while submissions are closed.
-      Restore by deleting this comment wrapper (and the closed-notice div above) when reading reopens January 15, 2027.
-      <form action="https://formspree.io/f/mzdwkedl" method="POST" id="submit-form" style="margin-top:24px;">
-        <input type="hidden" name="_subject" value="Submission — The Yard Lab">
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-        <div style="display:flex;flex-direction:column;gap:12px;max-width:460px;">
-          <input type="text" name="name" placeholder="Your name" required style="padding:12px 16px;border:1px solid var(--paper-edge);background:var(--paper);font-family:var(--font-ui);font-size:14px;color:var(--ink);">
-          <input type="email" name="email" placeholder="your@email.com" required style="padding:12px 16px;border:1px solid var(--paper-edge);background:var(--paper);font-family:var(--font-ui);font-size:14px;color:var(--ink);">
-          <input type="text" name="title" placeholder="Work title" required style="padding:12px 16px;border:1px solid var(--paper-edge);background:var(--paper);font-family:var(--font-ui);font-size:14px;color:var(--ink);">
-          <input type="number" name="wordcount" placeholder="Word count" min="1" style="padding:12px 16px;border:1px solid var(--paper-edge);background:var(--paper);font-family:var(--font-ui);font-size:14px;color:var(--ink);">
-          <select name="type" required style="padding:12px 16px;border:1px solid var(--paper-edge);background:var(--paper);font-family:var(--font-ui);font-size:14px;color:var(--ink);">
-            <option value="">Type of submission…</option>
-            <option>Short Fiction (up to 7,500 words)</option>
-            <option>Novel Excerpt (up to 15,000 words)</option>
-            <option>Full Manuscript (query first)</option>
-          </select>
-          <textarea name="bio" placeholder="Brief bio (2–3 sentences)" rows="3" style="padding:12px 16px;border:1px solid var(--paper-edge);background:var(--paper);font-family:var(--font-ui);font-size:14px;color:var(--ink);resize:vertical;"></textarea>
-          <button type="submit" class="btn btn-primary" id="submit-btn">Submit <span class="arrow">→</span></button>
-        </div>
-        <div id="submit-msg" style="margin-top:12px;font-family:var(--font-ui);font-size:13px;line-height:1.6;"></div>
-      </form>
-      -->
+<section class="band fade-in" id="about">
+  <div class="band-inner two-col">
+    <div>
+      <div class="section-label">About</div>
+      <h2>An independent press, <em>relaunching</em>.</h2>
     </div>
-
-    <div class="submissions-stats">
-      <dl>
-        <div><dt>Short Fiction</dt><dd>Up to <em>7,500</em> words</dd></div>
-        <div><dt>Novel Excerpts</dt><dd>Up to <em>15,000</em> words</dd></div>
-        <div><dt>Novellas, Short Novels &amp; Novels</dt><dd><em>By query</em> first</dd></div>
-        <div><dt>Response Time</dt><dd><em>~8</em> weeks</dd></div>
-        <div><dt>Reading Fee</dt><dd><em>None</em></dd></div>
-        <div><dt>Payment</dt><dd>On <em>acceptance</em></dd></div>
-      </dl>
+    <div>
+      <p>{{ homepage.about_text }}</p>
+      <p><a href="/reading/" class="link-line">What we're reading</a></p>
     </div>
   </div>
 </section>
 
-<!-- NEWS -->
-<section class="news fade-in">
-  <div class="news-inner">
-    <div class="section-label">News &amp; Press</div>
-    <h2 class="section-title">Announcements <em>from</em> the press.</h2>
-
-    <div class="news-grid">
-      {% for item in news %}
-      {% if item.link %}<a href="{{ item.link }}" class="news-card">{% else %}<div class="news-card soon">{% endif %}
-        <div class="news-date">{{ item.date | monthYear }}</div>
-        <h4>{{ item.headline | safe }}</h4>
-        <p>{{ item.summary | safe }}</p>
-        <span class="read-more">{{ item.label }}</span>
-      {% if item.link %}</a>{% else %}</div>{% endif %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- NEWSLETTER -->
 <section class="newsletter fade-in" id="newsletter">
   <div class="newsletter-inner">
-    <div class="section-label">From the Press</div>
-    <h2>Letters from <em>the lab.</em></h2>
-    <p>A monthly letter with new releases, author news and reading periods for <em>The Lab.</em> No spam.</p>
+    <div class="section-label">Stay in touch</div>
+    <h2>Letters from <em>the press</em>.</h2>
+    <p>News from The Yard Lab, and a note when submissions reopen. No spam.</p>
     <form class="newsletter-form" action="https://formspree.io/f/mdajpeel" method="POST" id="newsletter-form">
       <input type="email" name="email" placeholder="your@email.com" required>
       <input type="hidden" name="_subject" value="Newsletter Subscription — The Yard Lab">
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <button type="submit">Subscribe</button>
     </form>
     <div class="fine-print" id="newsletter-msg"></div>

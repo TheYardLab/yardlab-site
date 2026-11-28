@@ -42,9 +42,6 @@
       </span>
     </a>
     <nav class="primary" id="primary-nav" aria-label="Primary">
-      <a href="/#catalog"{% if active_nav == 'catalog' %} class="active"{% endif %}>Books</a>
-      <a href="/#lab"{% if active_nav == 'lab' %} class="active"{% endif %}>The Lab.</a>
-      {% if publishedArticles | length %}<a href="/#reading-room"{% if active_nav == 'reading' %} class="active"{% endif %}>Reading Room</a>{% endif %}
       <a href="/reading/"{% if active_nav == 'reading-list' %} class="active"{% endif %}>Reading List</a>
       <a href="/#submissions"{% if active_nav == 'submissions' %} class="active"{% endif %}>Submissions</a>
       <a href="/#about"{% if active_nav == 'about' %} class="active"{% endif %}>About</a>
@@ -70,32 +67,11 @@
       </div>
 
       <div class="footer-col">
-        <h5>Books</h5>
-        <ul>
-          {% for book in catalog %}{% if book.in_catalog and book.page_link.indexOf('/books/') == 0 %}
-          <li><a href="{{ book.page_link }}">{{ book.title }}</a></li>
-          {% endif %}{% endfor %}
-          <li><a href="/#lab">Forthcoming: The Lab. Annual</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>The Lab.</h5>
-        <ul>
-          <li><a href="/#lab">About the Annual</a></li>
-          <li><a href="/#submissions">Submit</a></li>
-          <li><a href="/#newsletter">Subscribe</a></li>
-          {% if publishedArticles | length %}<li><a href="/#reading-room">Reading Room</a></li>{% endif %}
-        </ul>
-      </div>
-
-      <div class="footer-col">
         <h5>The Press</h5>
         <ul>
           <li><a href="/#about">About</a></li>
           <li><a href="/#submissions">Submissions</a></li>
           <li><a href="/reading/">Reading List</a></li>
-          {% if publishedArticles | length %}<li><a href="/#reading-room">Reading Room</a></li>{% endif %}
         </ul>
       </div>
 
