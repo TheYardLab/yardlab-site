@@ -20,6 +20,12 @@ export default function (eleventyConfig) {
     return months[d.getMonth()] + " " + d.getFullYear();
   });
 
+  // Listings run 60 days from "start" (YYYY-MM-DD); expired ones drop out on the next build.
+  eleventyConfig.addFilter("liveAds", (ads) => {
+    const now = Date.now();
+    return (ads || []).filter((a) => now - new Date(a.start).getTime() < 60 * 24 * 3600 * 1000);
+  });
+
   return {
     dir: {
       input: "src",
