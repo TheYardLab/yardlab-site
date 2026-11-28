@@ -46,7 +46,6 @@ permalink: /index.html
   <div>
     <div class="hero-eyebrow">{{ homepage.hero_eyebrow }}</div>
     <h1>The Yard Lab <em>Publishing Group</em></h1>
-    <p class="lede">{{ homepage.hero_description }}</p>
     <div class="hero-actions">
       <a href="#submissions" class="btn btn-primary">Submissions <span class="arrow">→</span></a>
       <a href="#newsletter" class="btn btn-ghost">Join the newsletter</a>
@@ -59,16 +58,13 @@ permalink: /index.html
   <div class="band-inner two-col">
     <div>
       <div class="section-label">Submissions</div>
-      <h2>Reopening <em>January 15, 2027</em>.</h2>
-      <p>{{ homepage.submissions_intro }}</p>
-      <p>{{ homepage.submissions_detail }}</p>
+      <h2>Closed, <em>for now</em>.</h2>
     </div>
     <div class="date-card">
-      <div class="label">Currently closed</div>
+      <div class="label">Reopens</div>
       <div class="date">{{ homepage.now_reading_deadline }}</div>
-      <p>We reopen to submissions on this date.</p>
       <form class="js-notify" action="https://formspree.io/f/mdajpeel" method="POST">
-        <label for="notify-email">Get a note the day we reopen</label>
+        <label for="notify-email">Email me when we reopen</label>
         <div class="notify-form">
           <input type="email" id="notify-email" name="email" placeholder="your@email.com" autocomplete="email" required>
           <input type="hidden" name="_subject" value="Newsletter Subscription (reopening notice) — The Yard Lab">
@@ -85,20 +81,19 @@ permalink: /index.html
   <div class="band-inner two-col">
     <div>
       <div class="section-label">About</div>
-      <h2>An independent press, <em>relaunching</em>.</h2>
+      <h2>The <em>press</em>.</h2>
     </div>
     <div>
       <p>{{ homepage.about_text }}</p>
-      <p><a href="/reading/" class="link-line">What we're reading</a></p>
+      <p><a href="/reading/" class="link-line">Reading list</a></p>
     </div>
   </div>
 </section>
 
 <section class="newsletter fade-in" id="newsletter">
   <div class="newsletter-inner">
-    <div class="section-label">Stay in touch</div>
-    <h2>Letters from <em>the press</em>.</h2>
-    <p>News from The Yard Lab, and a note when submissions reopen. No spam.</p>
+    <div class="section-label">Newsletter</div>
+    <h2>Stay <em>in touch</em>.</h2>
     <form class="newsletter-form" action="https://formspree.io/f/mdajpeel" method="POST" id="newsletter-form">
       <input type="email" name="email" placeholder="your@email.com" required>
       <input type="hidden" name="_subject" value="Newsletter Subscription — The Yard Lab">
