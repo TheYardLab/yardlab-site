@@ -41,7 +41,7 @@ permalink: /index.html
 .title-card:hover { transform: translateY(-4px); }
 .title-cover { aspect-ratio: 5/8; margin-bottom: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(17, 17, 17, 0.1), 0 20px 40px rgba(17, 17, 17, 0.18); position: relative; overflow: hidden; }
 .title-cover img { width: 100%; height: 100%; object-fit: cover; }
-.title-cover > .cover-keene, .title-cover > .cover-lab { width: 100%; height: 100%; }
+.title-cover > .cover-lab { width: 100%; height: 100%; }
 .title-format { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
 .title-name { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.005em; margin-bottom: 6px; }
 .title-name em { font-style: italic; }
@@ -91,21 +91,6 @@ permalink: /index.html
 .article-card:hover .article-read { color: var(--oxblood); }
 
 /* Home mid */
-.home-mid { max-width: 1400px; margin: 0 auto; padding: 100px 40px; border-top: 1px solid var(--rule); }
-.home-mid-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 80px; align-items: start; }
-.excerpt-block { background: var(--paper-deep); border: 1px solid var(--paper-edge); padding: 60px; position: relative; }
-.excerpt-block .excerpt-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
-.excerpt-block .excerpt-meta .category { color: var(--oxblood); }
-.excerpt-block .excerpt-meta .reading-time { color: var(--ink-faint); }
-.excerpt-block h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 12px; color: var(--ink); }
-.excerpt-block h3 em { font-style: italic; color: var(--oxblood); }
-.excerpt-block .excerpt-byline { font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--ink-muted); margin-bottom: 28px; }
-.excerpt-block blockquote { font-family: var(--font-display); font-size: 22px; line-height: 1.55; color: var(--ink); margin-bottom: 16px; }
-.excerpt-block blockquote::first-letter { font-family: var(--font-display); font-weight: 600; font-size: 3.4em; line-height: 0.85; float: left; margin: 0.06em 0.1em 0 0; color: var(--oxblood); }
-.excerpt-block blockquote p { margin-bottom: 16px; }
-.excerpt-block .excerpt-continues { display: inline-block; margin-top: 12px; font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
-.excerpt-block .excerpt-continues::after { content: ' →'; }
-.excerpt-block .excerpt-continues:hover { color: var(--oxblood); border-color: var(--oxblood); }
 .currently-card { background: var(--ink); color: var(--paper); padding: 40px; position: relative; overflow: hidden; }
 .currently-card .currently-label { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
 .currently-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 32px; color: var(--paper); }
@@ -208,7 +193,6 @@ permalink: /index.html
   .titles-grid { grid-template-columns: 1fr; gap: 60px; }
   .articles-grid { grid-template-columns: 1fr; gap: 48px; }
   .news-grid { grid-template-columns: 1fr; gap: 24px; }
-  .home-mid-grid { grid-template-columns: 1fr; gap: 60px; }
   .team-strip { grid-template-columns: 1fr 1fr; gap: 32px; }
   .milestones-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
 }
@@ -222,7 +206,6 @@ permalink: /index.html
   .article-card.featured h3 { font-size: 28px; }
   .team-strip { grid-template-columns: 1fr; gap: 24px; }
   .milestones-grid { grid-template-columns: 1fr; gap: 20px; }
-  .excerpt-block { padding: 40px 24px; }
 }
 
 /* Books-first layout (2026 makeover) */
@@ -234,7 +217,6 @@ permalink: /index.html
 .notice-wrap { max-width: 1400px; margin: 0 auto; padding: 0 40px 90px; }
 .notice { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 64px; align-items: center; }
 .notice .notice-text p:last-child, .notice .deadline { margin-bottom: 0; }
-.home-mid-grid { grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; }
 @media (max-width: 1024px) { .notice { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 640px) { .notice-wrap { padding: 0 20px 60px; } .notice { padding: 28px 24px; } }
 </style>
@@ -247,7 +229,7 @@ permalink: /index.html
       <h1>{{ homepage.hero_headline | safe }}</h1>
       <p class="lede">{{ homepage.hero_description | safe }}</p>
       <div class="hero-actions">
-        <a href="#catalog" class="btn btn-primary">Browse Our Books <span class="arrow">→</span></a>
+        <a href="#catalog" class="btn btn-primary">Forthcoming <span class="arrow">→</span></a>
         <a href="#submissions" class="btn btn-ghost">Submission Info</a>
       </div>
     </div>
@@ -257,7 +239,7 @@ permalink: /index.html
 
 <!-- CATALOG -->
 <section class="section new-notable fade-in" id="catalog">
-  <div class="section-label">Available Now</div>
+  <div class="section-label">Coming Soon</div>
   <h2 class="section-title">{{ homepage.catalog_heading | safe }}</h2>
   <p class="section-sub">{{ homepage.catalog_sub | safe }}</p>
 
@@ -268,17 +250,6 @@ permalink: /index.html
       <div class="title-cover">
         {% if book.cover_style == 'image' and book.cover_image %}
           <img src="{{ book.cover_image }}" alt="{{ book.title }}">
-        {% elif book.cover_style == 'keene' %}
-          <div class="cover-keene">
-            <div class="label-top">A Novel</div>
-            <div class="title">
-              <span class="t-small">The Casual</span>
-              <span class="t-big">Oblivion</span>
-              <span class="t-small">of Francis Keene</span>
-            </div>
-            <div class="ornament">❦</div>
-            <div class="author">M. Patrick Furry</div>
-          </div>
         {% elif book.cover_style == 'lab' %}
           <div class="cover-lab">
             <div class="lab-top">
@@ -374,25 +345,6 @@ permalink: /index.html
   </div>
 </section>
 {% endif %}
-
-<!-- HOME MID — featured excerpt + currently -->
-<section class="home-mid fade-in">
-  <div class="home-mid-grid">
-    <div class="excerpt-block" id="excerpt">
-      <div class="excerpt-meta">
-        <span class="category">{{ homepage.excerpt_category }}</span>
-        <span class="reading-time">{{ homepage.excerpt_reading_time }}</span>
-      </div>
-      <h3>{{ homepage.excerpt_title | safe }}</h3>
-      <div class="excerpt-byline">{{ homepage.excerpt_byline | safe }}</div>
-      <blockquote>
-        {% for para in homepage.excerpt_body.split("\n\n") %}<p>{{ para | safe }}</p>{% endfor %}
-      </blockquote>
-      <a href="{{ homepage.excerpt_link }}" class="excerpt-continues">{{ homepage.excerpt_link_text }}</a>
-    </div>
-
-  </div>
-</section>
 
 <!-- THE LAB. ANNUAL FEATURE -->
 <section class="lab-feature fade-in" id="lab">

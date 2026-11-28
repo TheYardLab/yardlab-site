@@ -6,24 +6,13 @@
   "now_reading_issue": "N°1 · 2027",
   "now_reading_desc": "Our first annual collection of new short fiction and novel excerpts, coming in 2027. Submissions are closed while our editors read through the current queue.",
   "now_reading_deadline": "January 15, 2027",
-  "catalog_heading": "Our <em>books</em>.",
-  "catalog_sub": "Available in paperback, ebook and audiobook wherever books are sold.",
-  "excerpt_category": "An Excerpt · From the Catalog",
-  "excerpt_reading_time": "3 Min Read",
-  "excerpt_title": "The hours before <em>morning</em>.",
-  "excerpt_byline": "From the opening of <em>Play</em> — M. Patrick Furry",
-  "excerpt_body": "Jack had given up on the word <em>tired</em>. The word had stopped meaning anything around month four, when sleep became less of an event and more of a rumor — something other people did, in other rooms, at appropriate hours.\n\nWhat he had instead was a long grey corridor of time that started at eleven and ended whenever the light came back. He walked it. He read paperbacks he could no longer remember the next morning. He learned which floorboards in the apartment creaked and which ones lied.\n\nIt was on the long grey corridor — on the fourth or fifth or possibly hundredth night of it — that he walked past the storefront on Columbus Avenue and saw the neon sign humming, even though the building had been empty since spring.",
-  "excerpt_link": "/books/play/#buy",
-  "excerpt_link_text": "Get the book",
+  "catalog_heading": "Forthcoming from <em>the press</em>.",
+  "catalog_sub": "Our list is being rebuilt for the relaunch. More titles will be announced here.",
   "currently_title": "What the press is <em>doing</em> this season.",
   "currently_items": [
     {
       "when": "Closed",
       "what": "Submissions reopen <em>January 15, 2027</em>"
-    },
-    {
-      "when": "Promoting",
-      "what": "<em>Play</em>, the new novel from M. Patrick Furry"
     },
     {
       "when": "Editing",
@@ -49,13 +38,8 @@
     },
     {
       "year": "2025",
-      "event": "First novel: <em>The Casual Oblivion of Francis Keene</em>",
-      "note": "M. Patrick Furry · <em>The Lab.</em> goes annual"
-    },
-    {
-      "year": "2026",
-      "event": "<em>Play</em>",
-      "note": "M. Patrick Furry"
+      "event": "<em>The Lab.</em> goes annual",
+      "note": "From quarterly to annual"
     }
   ],
   "submissions_intro": "Thank you for thinking of us. We are closed to all submissions while our editors read through the current queue. When we reopen on January 15, 2027, we will accept short fiction and novel excerpts for <em>The Lab. Annual</em>, and queries for novels and novellas.",

@@ -10,11 +10,7 @@ yardlab-site/
 │   ├── index.njk              ← Homepage template
 │   ├── _includes/base.njk     ← Header + footer layout
 │   ├── _data/                 ← All editable content (JSON)
-│   ├── books/                 ← Editorial book pages
-│   │   ├── play.njk
-│   │   └── francis-keene.njk
-│   ├── play/index.html        ← Standalone immersive Play site
-│   ├── francis-keene/index.html ← Standalone immersive Francis Keene site
+│   ├── books/                 ← Editorial book pages (one .njk per title, when added)
 │   ├── admin/                 ← Decap CMS (loaded at /admin)
 │   ├── assets/                ← Images, logo, fonts
 │   └── styles.css             ← Shared design system
@@ -26,10 +22,6 @@ yardlab-site/
 ## URLs (in production)
 
 - `theyardlab.com` — homepage
-- `theyardlab.com/books/play/` — Play (editorial page)
-- `theyardlab.com/books/francis-keene/` — Francis Keene (editorial page)
-- `theyardlab.com/play/` — Play (immersive marketing site)
-- `theyardlab.com/francis-keene/` — Francis Keene (immersive marketing site)
 - `theyardlab.com/admin/` — Content management
 
 ## Local development (optional)
@@ -103,5 +95,5 @@ For images: drag-and-drop directly into image fields in the CMS.
 ## Notes
 
 - All editable content lives in `src/_data/*.json`. The `.njk` template files contain layout/styling.
-- The two standalone marketing sites (`src/play/` and `src/francis-keene/`) are self-contained HTML files — they're not CMS-managed currently. Edit them by editing the HTML directly if needed.
-- The shared styles for the publisher site live in `src/styles.css`. Both immersive standalone sites have their styles inlined.
+- The shared styles for the publisher site live in `src/styles.css`.
+- Old book and author URLs redirect to the homepage (see `vercel.json`).

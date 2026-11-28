@@ -7,23 +7,63 @@
   "redirects": [
     {
       "source": "/play",
-      "destination": "/books/play/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/play/",
-      "destination": "/books/play/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/francis-keene",
-      "destination": "/books/francis-keene/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/francis-keene/",
-      "destination": "/books/francis-keene/",
+      "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/books/play",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/books/play/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/books/francis-keene",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/books/francis-keene/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/authors/m-patrick-furry",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/authors/m-patrick-furry/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/authors",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/authors/",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

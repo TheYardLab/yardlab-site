@@ -78,17 +78,6 @@ collections:
           - { label: "Catalog Heading", name: "catalog_heading", widget: "string" }
           - { label: "Catalog Subtitle", name: "catalog_sub", widget: "string" }
 
-          - label: "── FEATURED EXCERPT ──"
-            name: "_excerpt_divider"
-            widget: "hidden"
-          - { label: "Excerpt — Category Label", name: "excerpt_category", widget: "string" }
-          - { label: "Excerpt — Reading Time", name: "excerpt_reading_time", widget: "string" }
-          - { label: "Excerpt — Title", name: "excerpt_title", widget: "string" }
-          - { label: "Excerpt — Byline", name: "excerpt_byline", widget: "string" }
-          - { label: "Excerpt — Body", name: "excerpt_body", widget: "text", hint: "Separate paragraphs with blank lines" }
-          - { label: "Excerpt — Link URL", name: "excerpt_link", widget: "string" }
-          - { label: "Excerpt — Link Text", name: "excerpt_link_text", widget: "string" }
-
           - label: "── CURRENTLY SIDEBAR ──"
             name: "_currently_divider"
             widget: "hidden"
@@ -126,7 +115,7 @@ collections:
     summary: "{{title}} — {{author}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Title (with formatting)", name: "title_html", widget: "string", hint: "Use <em>...</em> for italics. e.g., 'Play<em>.</em>'" }
+      - { label: "Title (with formatting)", name: "title_html", widget: "string", hint: "Use <em>...</em> for italics. e.g., 'Title<em>.</em>'" }
       - { label: "Author", name: "author", widget: "string" }
       - { label: "Format / Status", name: "format", widget: "string", hint: "e.g., 'Hardcover · Available' or 'Forthcoming'" }
       - { label: "Description", name: "description", widget: "text" }
@@ -135,107 +124,12 @@ collections:
       - label: "Cover Style"
         name: "cover_style"
         widget: "select"
-        options: ["image", "keene", "lab"]
+        options: ["image", "lab"]
         hint: "Use 'image' for uploaded covers, or one of the styled templates"
       - { label: "Cover Image", name: "cover_image", widget: "image", required: false }
-      - { label: "Page Link", name: "page_link", widget: "string", hint: "e.g., '/books/play/' or '#lab'" }
+      - { label: "Page Link", name: "page_link", widget: "string", hint: "e.g., '/books/new-title/' or '#lab'" }
       - { label: "Display Order", name: "order", widget: "number", value_type: "int", min: 1 }
       - { label: "Show in Catalog Grid", name: "in_catalog", widget: "boolean", default: true }
-
-  # ---------------------------------------------------------
-  # PLAY BOOK PAGE — full editorial detail page
-  # ---------------------------------------------------------
-  - name: "play_page"
-    label: "📖 Page: Play"
-    files:
-      - file: "src/_data/play.json"
-        name: "play"
-        label: "Play Book Page"
-        fields:
-          - { label: "Hero Tagline", name: "tagline", widget: "string" }
-          - { label: "Synopsis Heading", name: "synopsis_heading", widget: "string" }
-          - label: "Synopsis Paragraphs"
-            name: "synopsis_paragraphs"
-            widget: "list"
-            field: { label: "Paragraph", name: "para", widget: "text" }
-          - { label: "Rules Heading", name: "rules_heading", widget: "string" }
-          - { label: "Rules Subtitle", name: "rules_sub", widget: "text" }
-          - label: "The Four Rules"
-            name: "rules"
-            widget: "list"
-            field: { label: "Rule", name: "rule", widget: "string" }
-          - { label: "Pull Quote", name: "pull_quote", widget: "text" }
-          - { label: "Pull Quote Attribution", name: "pull_quote_attribution", widget: "string" }
-          - label: "Comp Authors"
-            name: "comps"
-            widget: "list"
-            fields:
-              - { label: "File Number", name: "num", widget: "string", hint: "e.g., '01'" }
-              - { label: "Author Name", name: "name", widget: "string" }
-              - { label: "Description", name: "desc", widget: "text" }
-          - label: "Praise Quotes"
-            name: "praise"
-            widget: "list"
-            fields:
-              - { label: "Quote", name: "quote", widget: "text" }
-              - { label: "Attribution", name: "by", widget: "string" }
-          - { label: "Audiobook Heading", name: "audiobook_heading", widget: "string" }
-          - { label: "Audiobook Narrator", name: "audiobook_narrator", widget: "string" }
-          - { label: "Audiobook Body", name: "audiobook_body", widget: "text" }
-          - label: "Retailers"
-            name: "retailers"
-            widget: "list"
-            fields:
-              - { label: "Store Name", name: "name", widget: "string" }
-              - { label: "URL", name: "url", widget: "string" }
-
-  # ---------------------------------------------------------
-  # FRANCIS KEENE BOOK PAGE
-  # ---------------------------------------------------------
-  - name: "francis_keene_page"
-    label: "📖 Page: Francis Keene"
-    files:
-      - file: "src/_data/francis_keene.json"
-        name: "francis_keene"
-        label: "Francis Keene Book Page"
-        fields:
-          - { label: "Hero Tagline", name: "tagline", widget: "string" }
-          - { label: "Synopsis Heading", name: "synopsis_heading", widget: "string" }
-          - label: "Synopsis Paragraphs"
-            name: "synopsis_paragraphs"
-            widget: "list"
-            field: { label: "Paragraph", name: "para", widget: "text" }
-          - { label: "Concept Heading", name: "concept_heading", widget: "string" }
-          - { label: "Concept Subtitle", name: "concept_sub", widget: "text" }
-          - { label: "The Tells — Term", name: "tells_term", widget: "string" }
-          - { label: "The Tells — Pronunciation", name: "tells_pronunciation", widget: "string" }
-          - label: "The Tells — Definitions"
-            name: "tells_definitions"
-            widget: "list"
-            field: { label: "Definition", name: "def", widget: "text" }
-          - { label: "The Tells — Usage Example", name: "tells_usage", widget: "text" }
-          - { label: "Pull Quote", name: "pull_quote", widget: "text" }
-          - { label: "Pull Quote Attribution", name: "pull_quote_attribution", widget: "string" }
-          - label: "Journey Stops"
-            name: "stops"
-            widget: "list"
-            fields:
-              - { label: "Roman Numeral", name: "roman", widget: "string" }
-              - { label: "Location", name: "location", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "desc", widget: "text" }
-          - label: "Praise Quotes"
-            name: "praise"
-            widget: "list"
-            fields:
-              - { label: "Quote", name: "quote", widget: "text" }
-              - { label: "Attribution", name: "by", widget: "string" }
-          - label: "Retailers"
-            name: "retailers"
-            widget: "list"
-            fields:
-              - { label: "Store Name", name: "name", widget: "string" }
-              - { label: "URL", name: "url", widget: "string" }
 
   # ---------------------------------------------------------
   # READING ROOM ARTICLES
