@@ -63,43 +63,10 @@ collections:
         name: "home"
         label: "Homepage Content"
         fields:
-          - label: "── HERO ──"
-            name: "_hero_divider"
-            widget: "hidden"
           - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
-          - { label: "Hero Headline", name: "hero_headline", widget: "string", hint: "Use <em>...</em> for the red italic words" }
           - { label: "Hero Description", name: "hero_description", widget: "text" }
-
-          - { label: "Now Reading — Title", name: "now_reading_title", widget: "string" }
-          - { label: "Now Reading — Issue", name: "now_reading_issue", widget: "string" }
-          - { label: "Now Reading — Description", name: "now_reading_desc", widget: "text" }
-          - { label: "Now Reading — Deadline", name: "now_reading_deadline", widget: "string" }
-
-          - { label: "Catalog Heading", name: "catalog_heading", widget: "string" }
-          - { label: "Catalog Subtitle", name: "catalog_sub", widget: "string" }
-
-          - label: "── CURRENTLY SIDEBAR ──"
-            name: "_currently_divider"
-            widget: "hidden"
-          - { label: "Currently — Section Title", name: "currently_title", widget: "string" }
-          - label: "Currently Items"
-            name: "currently_items"
-            widget: "list"
-            fields:
-              - { label: "When (label)", name: "when", widget: "string", hint: "e.g., Reading, Editing" }
-              - { label: "What (description)", name: "what", widget: "string" }
-
-          - { label: "Mission Statement", name: "mission_text", widget: "text" }
-          - { label: "Mission Attribution", name: "mission_attribution", widget: "string" }
-
-          - label: "Milestones (Press History)"
-            name: "milestones"
-            widget: "list"
-            fields:
-              - { label: "Year", name: "year", widget: "string" }
-              - { label: "Event", name: "event", widget: "string" }
-              - { label: "Note", name: "note", widget: "string" }
-
+          - { label: "Reopening Date", name: "now_reading_deadline", widget: "string" }
+          - { label: "About Text", name: "about_text", widget: "text" }
           - { label: "Submissions Intro", name: "submissions_intro", widget: "text" }
           - { label: "Submissions Detail", name: "submissions_detail", widget: "text" }
 

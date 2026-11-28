@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{ settings.site_name }}","legalName":"The Yard Lab Publishing Group, LLC","url":"{{ settings.site_url }}","logo":"{{ settings.site_url }}/assets/yardlab-logo-full.png","foundingDate":"{{ settings.founded_year }}","email":"{{ settings.contact_email }}","address":{"@type":"PostalAddress","addressLocality":"Novato","addressRegion":"CA","addressCountry":"US"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{ settings.site_name }}","legalName":"The Yard Lab Publishing Group, LLC","url":"{{ settings.site_url }}","logo":"{{ settings.site_url }}/assets/yardlab-logo-full.png","foundingDate":"{{ settings.founded_year }}","email":"{{ settings.contact_email }}","address":{"@type":"PostalAddress","addressRegion":"CA","addressCountry":"US"}}</script>
 {% if schema %}<script type="application/ld+json">{{ schema | dump | safe }}</script>{% endif %}
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/styles.css">
@@ -42,9 +42,6 @@
       </span>
     </a>
     <nav class="primary" id="primary-nav" aria-label="Primary">
-      <a href="/#catalog"{% if active_nav == 'catalog' %} class="active"{% endif %}>Books</a>
-      <a href="/#lab"{% if active_nav == 'lab' %} class="active"{% endif %}>The Lab.</a>
-      {% if publishedArticles | length %}<a href="/#reading-room"{% if active_nav == 'reading' %} class="active"{% endif %}>Reading Room</a>{% endif %}
       <a href="/reading/"{% if active_nav == 'reading-list' %} class="active"{% endif %}>Reading List</a>
       <a href="/#submissions"{% if active_nav == 'submissions' %} class="active"{% endif %}>Submissions</a>
       <a href="/#about"{% if active_nav == 'about' %} class="active"{% endif %}>About</a>
@@ -66,27 +63,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <img src="/assets/yardlab-logo-full-light.png" alt="The Yard Lab Publishing Group" class="footer-logo-image">
-        <p>{{ settings.tagline | safe }}</p>
-      </div>
-
-      <div class="footer-col">
-        <h5>Books</h5>
-        <ul>
-          {% for book in catalog %}{% if book.in_catalog and book.page_link.indexOf('/books/') == 0 %}
-          <li><a href="{{ book.page_link }}">{{ book.title }}</a></li>
-          {% endif %}{% endfor %}
-          <li><a href="/#lab">Forthcoming: The Lab. Annual</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>The Lab.</h5>
-        <ul>
-          <li><a href="/#lab">About the Annual</a></li>
-          <li><a href="/#submissions">Submit</a></li>
-          <li><a href="/#newsletter">Subscribe</a></li>
-          {% if publishedArticles | length %}<li><a href="/#reading-room">Reading Room</a></li>{% endif %}
-        </ul>
+        
       </div>
 
       <div class="footer-col">
@@ -95,7 +72,6 @@
           <li><a href="/#about">About</a></li>
           <li><a href="/#submissions">Submissions</a></li>
           <li><a href="/reading/">Reading List</a></li>
-          {% if publishedArticles | length %}<li><a href="/#reading-room">Reading Room</a></li>{% endif %}
         </ul>
       </div>
 

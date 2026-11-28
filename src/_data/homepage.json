@@ -1,47 +1,5 @@
 {
-  "hero_eyebrow": "Independent Publisher · Novato, California · Est. 2023",
-  "hero_headline": "Fiction worth your <em>time</em>.",
-  "hero_description": "The Yard Lab Publishing Group is an independent publisher of novels and short fiction, and the home of <em>The Lab. Annual</em>. We read every submission, and we pay our writers.",
-  "now_reading_title": "The Lab. <em>Annual</em>",
-  "now_reading_issue": "N°1 · 2027",
-  "now_reading_desc": "Our first annual collection of new short fiction and novel excerpts, coming in 2027. Submissions are closed while our editors read through the current queue.",
+  "hero_eyebrow": "California",
   "now_reading_deadline": "January 15, 2027",
-  "catalog_heading": "Forthcoming from <em>the press</em>.",
-  "catalog_sub": "Our list is being rebuilt for the relaunch. More titles will be announced here.",
-  "currently_title": "What the press is <em>doing</em> this season.",
-  "currently_items": [
-    {
-      "when": "Closed",
-      "what": "Submissions reopen <em>January 15, 2027</em>"
-    },
-    {
-      "when": "Editing",
-      "what": "A manuscript by a forthcoming author, to be announced"
-    },
-    {
-      "when": "Planning",
-      "what": "<em>The Lab. Annual N°1</em>, coming 2027"
-    }
-  ],
-  "mission_text": "We look for writers with something to say and the craft to say it well. We edit every book closely and work hard to put it in readers' hands. We read every submission, and we pay our writers.",
-  "mission_attribution": "The Yard Lab Editorial Board",
-  "milestones": [
-    {
-      "year": "2023",
-      "event": "<em>The Yard Lab</em> founded",
-      "note": "Novato, California"
-    },
-    {
-      "year": "2024",
-      "event": "Quarterly issues of <em>The Lab. Magazine</em>",
-      "note": "Before the move to annual"
-    },
-    {
-      "year": "2025",
-      "event": "<em>The Lab.</em> goes annual",
-      "note": "From quarterly to annual"
-    }
-  ],
-  "submissions_intro": "Thank you for thinking of us. We are closed to all submissions while our editors read through the current queue. When we reopen on January 15, 2027, we will accept short fiction and novel excerpts for <em>The Lab. Annual</em>, and queries for novels and novellas.",
-  "submissions_detail": "Sign up for our newsletter and we will let you know the day we reopen."
+  "about_text": "An independent press in California. Founded 2023."
 }
